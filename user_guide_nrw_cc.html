@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>User Guide — Executive NRW Command Center (238 DMAs)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #0284c7;
+      --primary-soft: rgba(2, 132, 199, 0.1);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --warn-soft: rgba(217, 119, 6, 0.12);
+      --err: #dc2626;
+      --code-bg: #e2e8f0;
+    }
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #38bdf8;
+      --primary-soft: rgba(56, 189, 248, 0.14);
+      --warn-soft: rgba(217, 119, 6, 0.18);
+      --code-bg: #0f172a;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+    .topbar {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+    }
+    .topbar-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .topbar-sub {
+      font-size: 0.78rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+    .actions {
+      display: flex;
+      gap: 6px;
+    }
+    .btn {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #fff;
+      padding: 7px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .toc-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .toc-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .toc-grid a {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text);
+      background: var(--primary-soft);
+      border: 1px solid transparent;
+      padding: 5px 10px;
+      border-radius: 999px;
+      transition: border-color 0.15s ease;
+    }
+    .toc-grid a:hover {
+      border-color: var(--primary);
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .card h2 {
+      margin: 0 0 12px 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--primary);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--primary-soft);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .card p {
+      margin: 0 0 10px 0;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+    ul, ol {
+      margin: 0;
+      padding-left: 20px;
+    }
+    li {
+      margin-bottom: 8px;
+      font-size: 0.92rem;
+    }
+    li:last-child {
+      margin-bottom: 0;
+    }
+    li ul {
+      margin-top: 6px;
+    }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84em;
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .callout {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--warn);
+      background: var(--warn-soft);
+      border-radius: 0 10px 10px 0;
+      font-size: 0.88rem;
+    }
+    .callout strong {
+      color: var(--warn);
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #fff;
+      vertical-align: middle;
+    }
+    .badge-ok { background: var(--ok); }
+    .badge-warn { background: var(--warn); }
+    .badge-err { background: var(--err); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.86rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 8px 10px;
+      text-align: left;
+    }
+    th {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 700;
+    }
+    .footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 24px;
+    }
+    .lang-en { display: none; }
+    body.show-en .lang-ms { display: none; }
+    body.show-en .lang-en { display: block; }
+    span.lang-en { display: none; }
+    body.show-en span.lang-ms { display: none; }
+    body.show-en span.lang-en { display: inline; }
+
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      body { background: #fff !important; color: #0f172a !important; padding: 0 !important; }
+      .topbar .actions, .toc { display: none !important; }
+      .topbar { position: static !important; background: #0284c7 !important; color: #fff !important; box-shadow: none !important; border-radius: 10px; margin-bottom: 14px; }
+      .card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <h1>
+          <span class="lang-ms">📘 User Guide: Executive NRW Command Center</span>
+          <span class="lang-en">📘 User Guide: Executive NRW Command Center</span>
+        </h1>
+        <div class="topbar-sub">
+          <span class="lang-ms">Panduan Pengguna — PBAPP NRW Seberang Perai (238 DMA Sebenar)</span>
+          <span class="lang-en">User Manual — PBAPP NRW Seberang Perai (238 Actual DMAs)</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="printBtn" type="button">🖨️ Print / PDF</button>
+        <button class="btn" id="langBtn" type="button">EN</button>
+        <button class="btn" id="themeBtn" type="button">🌙</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Quick Navigation -->
+    <nav class="toc" aria-label="Quick Navigation">
+      <div class="toc-title">
+        <span class="lang-ms">Isi Kandungan</span>
+        <span class="lang-en">Table of Contents</span>
+      </div>
+      <div class="toc-grid">
+        <a href="#s1">1. <span class="lang-ms">Fungsi Bar Atas</span><span class="lang-en">Top Navigation</span></a>
+        <a href="#s2">2. <span class="lang-ms">Tenaga Kerja &amp; Beban Zon</span><span class="lang-en">Manpower &amp; Workload</span></a>
+        <a href="#s3">3. <span class="lang-ms">Imbangan Air IWA &amp; KPI</span><span class="lang-en">IWA Water Balance</span></a>
+        <a href="#s4">4. <span class="lang-ms">Agihan Tugas &amp; Jadual</span><span class="lang-en">Task-Split &amp; Schedule</span></a>
+        <a href="#s5">5. <span class="lang-ms">Simpanan Data &amp; Eksport PDF</span><span class="lang-en">Storage &amp; PDF Export</span></a>
+      </div>
+    </nav>
+
+    <!-- BM VERSION -->
+    <div class="lang-ms">
+      <section class="card" id="s1">
+        <h2>1. Pengenalan &amp; Fungsi Bar Atas (Topbar)</h2>
+        <p><strong>Executive NRW Command Center</strong> (<code>Executive NRW CC.html</code>) ialah papan pemuka interaktif untuk cadangan pengurusan beban kerja, imbangan air IWA, dan jadual operasi bagi <strong>238 DMA sebenar</strong> di PBAPP NRW Seberang Perai.</p>
+        <ul>
+          <li><code>EN → BM</code> / <code>BM → EN</code>: Tukar bahasa paparan papan pemuka antara Bahasa Inggeris dan Bahasa Melayu.</li>
+          <li><code>🌙 / ☀️</code>: Tukar mod paparan Gelap (<em>Dark Mode</em>) atau Cerah (<em>Light Mode</em>).</li>
+          <li><code>Set Semula 238 Sebenar</code> (<code>Reset to Actual 238</code>): Mengembalikan semula semua bilangan DMA sub-zon dan input Imbangan Air IWA ke nilai asal (tetapan bahasa, tema dan tab aktif dikekalkan).</li>
+          <li><code>Cetak / Eksport PDF</code>: Menjana laporan cetak / PDF lengkap bagi kesemua 3 tab sekali gus dengan susun atur bersih dan cop tarikh/masa automatik.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s2">
+        <h2>2. Tab 1: Tenaga Kerja &amp; Beban Zon</h2>
+        <p>Gunakan tab ini untuk menganalisis beban DMA setiap juruteknik berbanding penanda aras IWA (15–25 DMA setiap juruteknik).</p>
+        <ul>
+          <li><strong>Kad Ringkasan KPI:</strong>
+            <ul>
+              <li><strong>Jumlah DMA Sebenar:</strong> 238 DMA (<code>SPU 91</code> • <code>SPT 88</code> • <code>SPS 59</code>).</li>
+              <li><strong>Purata DMA / Juruteknik:</strong> 29.8 DMA (melebihi had IWA 15–25 DMA).</li>
+              <li><strong>Saiz Pasukan Semasa:</strong> 10 Juruteknik + 9 Pekerja Am (8 DMA + 2 Juruteknik Khas • 9 Buruh).</li>
+              <li><strong>Juruteknik DMA Ideal (20/org):</strong> 12 juruteknik (jurang <code>-4</code> berbanding titik tengah IWA).</li>
+            </ul>
+          </li>
+          <li><strong>Carta Bar Interaktif:</strong> Memaparkan DMA sebenar setiap juruteknik dengan dua garis rujukan:
+            <ul>
+              <li><span class="badge badge-err">Garis Merah Putus</span> — Had maksimum <strong>25 DMA</strong>.</li>
+              <li><span class="badge badge-ok">Garis Hijau Putus</span> — Sasaran optimum <strong>20 DMA</strong>.</li>
+              <li>Warna bar berubah automatik: <span class="badge badge-err">Merah</span> (≥ 31 DMA), <span class="badge badge-warn">Kuning</span> (26–30 DMA), <span class="badge badge-ok">Hijau</span> (≤ 25 DMA).</li>
+            </ul>
+          </li>
+          <li><strong>Jadual 8 Sub-Zon (Boleh Diedit):</strong> Klik mana-mana nombor dalam lajur <strong>DMA Sebenar</strong> untuk simulasi pengimbangan semula atau pecahan zon baharu. KPI, carta dan lencana status (<span class="badge badge-err">Beban Berlebihan</span> / <span class="badge badge-ok">Optimum</span>) akan dikemas kini serta-merta.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s3">
+        <h2>3. Tab 2: Imbangan Air IWA &amp; KPI</h2>
+        <p>Gunakan tab ini untuk mengira <strong>NRW %</strong>, <strong>Kehilangan Sebenar (Real Losses)</strong>, dan anggaran kerugian kewangan (RM) secara automatik.</p>
+        <ol>
+          <li><strong>Pilih Unit Isipadu:</strong> Tukar antara <code>MLD</code> dan <code>m³/year</code> (sistem menukar semua nilai input secara automatik menggunakan faktor <code>365,000</code>).</li>
+          <li><strong>Tetapkan Tarif (RM/m³):</strong> Nilai lalai ialah <code>1.05</code> — ubah jika perlu untuk melihat kesan langsung pada anggaran kerugian NRW harian dan tahunan.</li>
+          <li><strong>Edit Input Imbangan Air:</strong>
+            <ul>
+              <li><strong>Isipadu Input Sistem (SIV)</strong> (nilai lalai: <code>450.0 MLD</code>).</li>
+              <li>Penggunaan Dibil Bermeter &amp; Tanpa Meter, Tidak Dibil Bermeter &amp; Tanpa Meter.</li>
+              <li>Penggunaan Tanpa Kebenaran &amp; Ketidaktepatan Meter.</li>
+              <li><strong>Kehilangan Sebenar (Real Losses)</strong> dikira automatik: <code>SIV − Dibenarkan − Ketara</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Carta Donut &amp; Matriks IWA:</strong> Semak pecahan berkadaran SIV pada carta donut dan jadual matriks rasmi IWA di bahagian bawah.</li>
+        </ol>
+        <div class="callout">
+          <strong>Amaran Automatik:</strong> Jika jumlah Penggunaan Dibenarkan + Kehilangan Ketara melebihi SIV, sepanduk amaran merah akan dipaparkan kerana Kehilangan Sebenar menjadi negatif.
+        </div>
+      </section>
+
+      <section class="card" id="s4">
+        <h2>4. Tab 3: Agihan Tugas &amp; Jadual Mingguan</h2>
+        <p>Pelan <strong>Fasa 1 (Kos Sifar)</strong> untuk menyusun semula 8 Juruteknik DMA + 2 Juruteknik Pasukan Khas tanpa penambahan kakitangan baharu.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Pasukan / Daerah</th>
+              <th>Anggota</th>
+              <th>Fokus Operasi Utama</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SPU (91 DMAs)</strong></td>
+              <td>Aliff • Khairul • A'limi</td>
+              <td>1 pasangan bergilir setiap minggu untuk servis PRV &amp; modulasi; juruteknik ke-3 fokus kesihatan telemetri/meter.</td>
+            </tr>
+            <tr>
+              <td><strong>SPT (88 DMAs)</strong></td>
+              <td>Amin • Rahimi • Atief</td>
+              <td>Kumpulkan semakan bateri meter/logger pada hari tetap untuk kurangkan pertukaran kerja pejabat &amp; tapak.</td>
+            </tr>
+            <tr>
+              <td><strong>SPS (59 DMAs)</strong></td>
+              <td>Amirul • Dinish</td>
+              <td>Bekerja berpasangan untuk servis PRV ruang terkurung &amp; ujian injap sempadan ZPT, terutama di <strong>SPSB (33 DMA)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Pasukan Khas</strong></td>
+              <td>2 Tech + 1 Pekerja Am</td>
+              <td>80% masa difokuskan pada <strong>Night VST, ZPT &amp; ALC</strong> di zon MNF tinggi (SPUB 33, SPSB 33, SPUC 31 &amp; SPTB 31).</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:12px;">Jadual mingguan (Isnin–Jumaat) membahagikan tugasan dengan jelas antara <strong>Juruteknik DMA</strong>, <strong>Pasukan Khas</strong> (termasuk tetingkap malam Rabu &amp; Khamis), dan <strong>Meja Data / GIS</strong> (menggunakan <em>Pressure Analyzer</em>, <em>iRMS / WaterCore</em>, <em>Leak Record Analyzer</em>, dan <code>fleet_nrw</code>).</p>
+      </section>
+
+      <section class="card" id="s5">
+        <h2>5. Simpanan Data Automatik &amp; Eksport PDF</h2>
+        <ul>
+          <li><strong>Simpanan Pelayar (<code>localStorage</code>):</strong> Semua perubahan angka DMA, input imbangan air, unit, tarif, bahasa, tema dan tab aktif disimpan secara automatik dalam pelayar anda (kunci <code>pbapp_nrw_command_238_v1</code>).</li>
+          <li><strong>Tip Cetak / Eksport PDF:</strong> Apabila anda menekan <code>Cetak / Eksport PDF</code>, ketiga-tiga tab akan disusun satu demi satu dengan pemisah halaman automatik — sesuai untuk pembentangan atau laporan pengurusan.</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- EN VERSION -->
+    <div class="lang-en">
+      <section class="card" id="s1-en">
+        <h2>1. Introduction &amp; Top Navigation Controls</h2>
+        <p><strong>Executive NRW Command Center</strong> (<code>Executive NRW CC.html</code>) is an interactive dashboard for manpower workload proposals, IWA water balance calculations, and weekly operational scheduling across <strong>238 actual DMAs</strong> in PBAPP NRW Seberang Perai.</p>
+        <ul>
+          <li><code>EN → BM</code> / <code>BM → EN</code>: Toggle dashboard language between English and Bahasa Melayu.</li>
+          <li><code>🌙 / ☀️</code>: Toggle Dark Mode or Light Mode.</li>
+          <li><code>Reset to Actual 238</code>: Restores all sub-zone DMA counts and IWA Water Balance inputs back to default actual values (keeping theme, language, and active tab).</li>
+          <li><code>Print / Export PDF</code>: Prints or exports all 3 tabs cleanly in one report with automatic page breaks and timestamp.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s2-en">
+        <h2>2. Tab 1: Manpower &amp; Zone Workload</h2>
+        <p>Use this tab to evaluate each technician's DMA workload against the IWA benchmark (15–25 DMAs per technician).</p>
+        <ul>
+          <li><strong>KPI Summary Cards:</strong>
+            <ul>
+              <li><strong>Total Actual DMAs:</strong> 238 DMAs (<code>SPU 91</code> • <code>SPT 88</code> • <code>SPS 59</code>).</li>
+              <li><strong>Avg DMAs / DMA Tech:</strong> 29.8 DMAs (above the 15–25 IWA target).</li>
+              <li><strong>Current Team Size:</strong> 10 Techs + 9 Labourers (8 DMA + 2 Spec Techs • 9 Lab.).</li>
+              <li><strong>Ideal DMA Techs (20/tech):</strong> 12 technicians (<code>-4</code> gap vs IWA midpoint).</li>
+            </ul>
+          </li>
+          <li><strong>Interactive Bar Chart:</strong> Shows actual DMAs per technician with two benchmark lines:
+            <ul>
+              <li><span class="badge badge-err">Red Dashed Line</span> — Max ceiling of <strong>25 DMAs</strong>.</li>
+              <li><span class="badge badge-ok">Green Dashed Line</span> — Optimal target of <strong>20 DMAs</strong>.</li>
+              <li>Bar colors adjust automatically: <span class="badge badge-err">Red</span> (≥ 31 DMAs), <span class="badge badge-warn">Amber</span> (26–30 DMAs), <span class="badge badge-ok">Green</span> (≤ 25 DMAs).</li>
+            </ul>
+          </li>
+          <li><strong>Editable 8 Sub-Zones Table:</strong> Click any number under <strong>Actual DMAs</strong> to simulate rebalancing or future zone splits. KPIs, chart, and status badges (<span class="badge badge-err">Overloaded</span> / <span class="badge badge-ok">Optimal</span>) update instantly.</li>
+        </ul>
+      </section>
+
+      <section class="card" id="s3-en">
+        <h2>3. Tab 2: IWA Water Balance &amp; KPI</h2>
+        <p>Use this tab to automatically compute <strong>NRW %</strong>, <strong>Real Losses</strong>, and estimated financial revenue loss (RM).</p>
+        <ol>
+          <li><strong>Select Volume Unit:</strong> Switch between <code>MLD</code> and <code>m³/year</code> (all inputs auto-convert using the <code>365,000</code> factor).</li>
+          <li><strong>Set Tariff (RM/m³):</strong> Default is <code>1.05</code> — edit to see immediate daily and annual RM NRW loss impact.</li>
+          <li><strong>Edit Water Balance Inputs:</strong>
+            <ul>
+              <li><strong>System Input Volume (SIV)</strong> (default: <code>450.0 MLD</code>).</li>
+              <li>Billed Metered/Unmetered &amp; Unbilled Metered/Unmetered Consumption.</li>
+              <li>Unauthorised Consumption &amp; Metering Inaccuracies.</li>
+              <li><strong>Real Losses</strong> are auto-calculated: <code>SIV − Authorised − Apparent</code>.</li>
+            </ul>
+          </li>
+          <li><strong>Doughnut Chart &amp; IWA Matrix:</strong> Review proportional SIV splits and the official IWA Standard Water Balance Matrix below.</li>
+        </ol>
+        <div class="callout">
+          <strong>Automatic Warning:</strong> If Authorised Consumption + Apparent Losses exceed SIV, a red warning banner appears indicating negative Real Losses.
+        </div>
+      </section>
+
+      <section class="card" id="s4-en">
+        <h2>4. Tab 3: Practical Task-Split &amp; Weekly Schedule</h2>
+        <p><strong>Phase 1 (Zero-Cost)</strong> blueprint to restructure the existing 8 DMA Techs + 2 Special Team Techs without new headcount on Day 1.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Team / District</th>
+              <th>Members</th>
+              <th>Primary Operational Focus</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>SPU (91 DMAs)</strong></td>
+              <td>Aliff • Khairul • A'limi</td>
+              <td>Rotate 1 pair weekly for PRV servicing &amp; modulation tuning; 3rd tech handles telemetry/flowmeter health.</td>
+            </tr>
+            <tr>
+              <td><strong>SPT (88 DMAs)</strong></td>
+              <td>Amin • Rahimi • Atief</td>
+              <td>Batch routine meter/logger battery checks into fixed days to minimise switching between office logs and valve work.</td>
+            </tr>
+            <tr>
+              <td><strong>SPS (59 DMAs)</strong></td>
+              <td>Amirul • Dinish</td>
+              <td>Pair up for confined-space PRV servicing &amp; ZPT boundary tests, relieving pressure on <strong>SPSB (33 DMAs)</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Special Team</strong></td>
+              <td>2 Techs + 1 Labourer</td>
+              <td>Ring-fence 80% bandwidth for high-MNF <strong>Night VST, ZPT &amp; ALC</strong> in SPUB (33), SPSB (33), SPUC (31) &amp; SPTB (31).</td>
+            </tr>
+          </tbody>
+        </table>
+        <p style="margin-top:12px;">The Monday–Friday rhythm cleanly separates <strong>DMA Techs</strong>, <strong>Special Team</strong> (with Wed/Thu night windows), and the <strong>Data / GIS Desk</strong> (<em>Pressure Analyzer</em>, <em>iRMS / WaterCore</em>, <em>Leak Record Analyzer</em>, and <code>fleet_nrw</code>).</p>
+      </section>
+
+      <section class="card" id="s5-en">
+        <h2>5. Auto-Save Storage &amp; PDF Export</h2>
+        <ul>
+          <li><strong>Browser Storage (<code>localStorage</code>):</strong> All edits to DMA counts, water balance values, unit, tariff, language, theme, and active tab persist automatically in your browser (key <code>pbapp_nrw_command_238_v1</code>).</li>
+          <li><strong>Print / Export PDF Tip:</strong> Clicking <code>Print / Export PDF</code> outputs all 3 tabs sequentially with automatic page breaks—ready for management proposals and briefings.</li>
+        </ul>
+      </section>
+    </div>
+
+    <div class="footer">
+      PBAPP NRW Seberang Perai &bull; Executive NRW Command Center (238 DMAs) User Guide
+    </div>
+  </main>
+
+  <script>
+    const langBtn = document.getElementById('langBtn');
+    const themeBtn = document.getElementById('themeBtn');
+    const printBtn = document.getElementById('printBtn');
+
+    langBtn.addEventListener('click', () => {
+      const isEn = document.body.classList.toggle('show-en');
+      langBtn.textContent = isEn ? 'BM' : 'EN';
+    });
+
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    });
+
+    printBtn.addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

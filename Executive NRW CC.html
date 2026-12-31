@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PBAPP NRW Seberang Perai — Executive Command Center (238 DMAs)</title>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            pbapp: {
+              50: '#f0f9ff',
+              100: '#e0f2fe',
+              200: '#bae6fd',
+              300: '#7dd3fc',
+              400: '#38bdf8',
+              500: '#0ea5e9',
+              600: '#0284c7',
+              700: '#0369a1',
+              800: '#075985',
+              900: '#0c4a6e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body { transition: background-color 0.25s ease, color 0.25s ease; }
+    .iwa-table td, .iwa-table th { border: 1px solid #cbd5e1; }
+    .dark .iwa-table td, .dark .iwa-table th { border-color: #334155; }
+
+    /* Print-friendly styles for PDF export */
+    @media print {
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; break-inside: avoid; }
+      .dark { color-scheme: light; }
+      .tab-panel { display: block !important; margin-bottom: 1.5rem; page-break-after: always; }
+      .tab-panel:last-child { page-break-after: auto; }
+      canvas { max-height: 260px !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 min-h-screen font-sans antialiased">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/90 dark:bg-slate-900/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-pbapp-500 to-pbapp-700 flex items-center justify-center text-white shadow-md shadow-pbapp-500/20">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight leading-tight text-slate-900 dark:text-white" data-i18n="appTitle">
+            Executive NRW Command Center
+          </h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="appSubtitle">
+            PBAPP NRW Seberang Perai • 238 Actual DMAs Proposal Dashboard
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="langToggle" onclick="toggleLanguage()" class="px-3 py-1.5 rounded-lg text-xs font-semibold border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-pbapp-50 dark:hover:bg-slate-700 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-pbapp-600 dark:text-pbapp-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+          </svg>
+          <span id="langLabel">EN → BM</span>
+        </button>
+
+        <button id="themeToggle" onclick="toggleTheme()" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 hover:bg-pbapp-50 dark:hover:bg-slate-700 transition" title="Toggle Light/Dark Mode">
+          <svg class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <svg class="w-4 h-4 block dark:hidden text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+
+        <button onclick="resetDefaults()" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 dark:hover:bg-rose-950/40 transition" data-i18n="resetBtn">
+          Reset to Actual 238
+        </button>
+
+        <button onclick="window.print()" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-pbapp-600 hover:bg-pbapp-700 text-white shadow-sm shadow-pbapp-600/20 transition flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/>
+          </svg>
+          <span data-i18n="printBtn">Print / Export PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex gap-2 border-t border-slate-100 dark:border-slate-800/80 pt-2 pb-0 overflow-x-auto">
+      <button id="tabBtnManpower" onclick="switchTab('manpower')" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 transition whitespace-nowrap flex items-center gap-2 border-pbapp-600 text-pbapp-700 dark:text-pbapp-400 bg-pbapp-50/60 dark:bg-pbapp-900/20">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+        </svg>
+        <span data-i18n="tabManpower">1. Manpower & Zone Workload</span>
+      </button>
+      <button id="tabBtnWater" onclick="switchTab('water')" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 transition whitespace-nowrap flex items-center gap-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+        </svg>
+        <span data-i18n="tabWater">2. IWA Water Balance & KPI</span>
+      </button>
+      <button id="tabBtnSchedule" onclick="switchTab('schedule')" class="tab-btn px-4 py-2.5 text-sm font-semibold rounded-t-xl border-b-2 transition whitespace-nowrap flex items-center gap-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+        </svg>
+        <span data-i18n="tabSchedule">3. Practical Task-Split & Schedule</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Print Header -->
+  <div class="hidden print-only max-w-7xl mx-auto px-6 pt-4 pb-2 border-b border-slate-300 mb-4">
+    <h1 class="text-xl font-bold text-slate-900">PBAPP NRW Seberang Perai — Executive Proposal Report (238 Actual DMAs)</h1>
+    <p class="text-xs text-slate-600" id="printTimestamp">Generated on: --</p>
+  </div>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: MANPOWER & ZONE WORKLOAD                           -->
+    <!-- ========================================================= -->
+    <section id="panelManpower" class="tab-panel space-y-6">
+
+      <!-- District Summary Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="kpiTotalDmas">Total Actual DMAs</p>
+          <p id="kpiTotalDmas" class="text-2xl font-extrabold text-pbapp-600 dark:text-pbapp-400 mt-1">238</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">SPU 91 • SPT 88 • SPS 59</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="kpiAvgLoad">Avg DMAs / DMA Tech</p>
+          <p id="kpiAvgLoad" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">29.8</p>
+          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="kpiAvgBench">IWA Target: 15–25 DMAs</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="kpiCurTeam">Current Team Size</p>
+          <p class="text-2xl font-extrabold text-slate-900 dark:text-white mt-1">10 <span class="text-sm font-semibold text-slate-500">+ 9</span></p>
+          <p class="text-[11px] text-slate-400 mt-0.5" data-i18n="kpiCurSub">8 DMA + 2 Spec Techs • 9 Lab.</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="kpiIdealDmaTechs">Ideal DMA Techs (20/tech)</p>
+          <p id="kpiIdealDmaTechs" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">12</p>
+          <p id="kpiDmaGapText" class="text-[11px] text-rose-500 font-semibold mt-0.5">-4 techs vs IWA midpoint</p>
+        </div>
+        <div class="col-span-2 lg:col-span-1 bg-gradient-to-br from-pbapp-600 to-pbapp-800 p-4 rounded-2xl text-white shadow-sm print-card">
+          <p class="text-xs font-medium text-pbapp-100" data-i18n="kpiSpecialTeam">Special Team Support</p>
+          <p class="text-lg font-extrabold mt-1">2 Techs + 1 Lab.</p>
+          <p class="text-[11px] text-pbapp-100 mt-0.5" data-i18n="kpiSpecSub">Shared across all 238 DMAs</p>
+        </div>
+      </div>
+
+      <!-- Zone Chart + Interactive Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Chart -->
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="zoneChartTitle">Actual DMAs per Technician vs. IWA Threshold</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="zoneChartSub">Red dashed line = 25 DMAs max benchmark; Green dashed line = 20 DMAs optimal target.</p>
+            </div>
+          </div>
+          <div class="relative w-full h-72">
+            <canvas id="zoneChart"></canvas>
+          </div>
+        </div>
+
+        <!-- District Totals & Special Team Summary -->
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-4 print-card">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="distSumTitle">District Breakdown Summary</h3>
+          <div class="space-y-3" id="districtSummaryList"></div>
+          <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60">
+            <p class="text-xs font-bold text-amber-900 dark:text-amber-300" data-i18n="bottleneckTitle">Core Operational Bottleneck</p>
+            <p class="text-xs text-amber-800 dark:text-amber-200/90 mt-1 leading-relaxed" data-i18n="bottleneckDesc">
+              All 8 DMA technicians currently cover every task inside their zone (telemetry, PRV, ALC, ZPT, VST & reporting) while averaging 29.8 DMAs each. Every single zone exceeds the 25-DMA ceiling.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editable 8-Zone Table -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden print-card">
+        <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="zoneTableTitle">All 8 Seberang Perai Sub-Zones (Editable DMA Counts)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="zoneTableSub">Click any DMA count to simulate rebalancing or future zone splits.</p>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="px-5 py-3" data-i18n="thZone">Sub-Zone</th>
+                <th class="px-4 py-3" data-i18n="thDistrict">District</th>
+                <th class="px-4 py-3" data-i18n="thTech">Assigned DMA Tech</th>
+                <th class="px-4 py-3 text-center" data-i18n="thLab">Labourer</th>
+                <th class="px-4 py-3 text-center" data-i18n="thActualDma">Actual DMAs</th>
+                <th class="px-4 py-3 text-center" data-i18n="thExcess">vs. 25 Max</th>
+                <th class="px-5 py-3 text-right" data-i18n="thStatus">Status</th>
+              </tr>
+            </thead>
+            <tbody id="zoneTableBody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: IWA STANDARD WATER BALANCE & KPI VIEW              -->
+    <!-- ========================================================= -->
+    <section id="panelWater" class="tab-panel hidden space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="wbHeader">IWA Standard Water Balance & Financial Impact</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400" data-i18n="wbSub">Enter system volumes to automatically compute Real Losses, NRW %, and estimated RM revenue impact.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 no-print">
+          <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+            <button id="unitMldBtn" onclick="setWaterUnit('MLD')" class="px-3 py-1 rounded-lg text-xs font-bold transition bg-white dark:bg-slate-700 text-pbapp-600 dark:text-pbapp-300 shadow-sm">MLD</button>
+            <button id="unitM3Btn" onclick="setWaterUnit('M3Y')" class="px-3 py-1 rounded-lg text-xs font-bold transition text-slate-500 dark:text-slate-400">m³/year</button>
+          </div>
+          <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800 px-3 py-1 rounded-xl border border-slate-200 dark:border-slate-700">
+            <label class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="lblTariff">Tariff (RM/m³)</label>
+            <input id="inpTariff" type="number" step="0.05" min="0" class="w-16 bg-transparent text-xs font-bold text-right focus:outline-none text-slate-900 dark:text-white" oninput="onWaterChange()" />
+          </div>
+        </div>
+      </div>
+
+      <div id="wbWarning" class="hidden p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm font-medium flex items-center gap-2">
+        <span data-i18n="wbNegWarning">Warning: Real Losses are negative! Please verify that Authorised Consumption + Apparent Losses do not exceed System Input Volume (SIV).</span>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-4">
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="kpiNrw">Total NRW</p>
+          <p id="kpiNrwPct" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400 mt-1">0%</p>
+          <p id="kpiNrwVol" class="text-xs text-slate-400 mt-0.5">0 MLD</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="kpiRevWater">Revenue Water</p>
+          <p id="kpiRevPct" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-1">0%</p>
+          <p id="kpiRevVol" class="text-xs text-slate-400 mt-0.5">0 MLD</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="kpiRealLoss">Real Losses</p>
+          <p id="kpiRealPct" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400 mt-1">0%</p>
+          <p id="kpiRealVol" class="text-xs text-slate-400 mt-0.5">0 MLD</p>
+        </div>
+        <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+          <p class="text-xs font-medium text-slate-500 dark:text-slate-400" data-i18n="kpiAppLoss">Apparent Losses</p>
+          <p id="kpiAppPct" class="text-2xl font-extrabold text-purple-600 dark:text-purple-400 mt-1">0%</p>
+          <p id="kpiAppVol" class="text-xs text-slate-400 mt-0.5">0 MLD</p>
+        </div>
+        <div class="col-span-2 lg:col-span-1 bg-gradient-to-br from-pbapp-600 to-pbapp-800 p-4 rounded-2xl text-white shadow-sm print-card">
+          <p class="text-xs font-medium text-pbapp-100" data-i18n="kpiRmLoss">Est. Annual NRW Loss</p>
+          <p id="kpiRmYear" class="text-xl font-extrabold mt-1">RM 0</p>
+          <p id="kpiRmDay" class="text-xs text-pbapp-200 mt-0.5">RM 0 / day</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm space-y-3 print-card">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-2 flex items-center justify-between">
+            <span data-i18n="wbInputsTitle">Editable Water Balance Inputs</span>
+            <span id="wbUnitBadge" class="text-[11px] font-bold px-2 py-0.5 rounded bg-pbapp-100 text-pbapp-700 dark:bg-pbapp-900/40 dark:text-pbapp-300">MLD</span>
+          </h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1" data-i18n="wbSiv">System Input Volume (SIV)</label>
+              <input id="inpSiv" type="number" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border-2 border-pbapp-200 dark:border-pbapp-800 bg-pbapp-50/40 dark:bg-slate-800 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-pbapp-500" oninput="onWaterChange()" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="wbBilledMet">Billed Metered Consumption</label>
+              <input id="inpBilledMet" type="number" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold" oninput="onWaterChange()" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="wbBilledUnmet">Billed Unmetered Consumption</label>
+              <input id="inpBilledUnmet" type="number" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold" oninput="onWaterChange()" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="wbUnbilledMet">Unbilled Metered Consumption</label>
+              <input id="inpUnbilledMet" type="number" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold" oninput="onWaterChange()" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="wbUnbilledUnmet">Unbilled Unmetered Consumption</label>
+              <input id="inpUnbilledUnmet" type="number" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold" oninput="onWaterChange()" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="wbUnauth">Unauthorised Consumption</label>
+              <input id="inpUnauth" type="number" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold" oninput="onWaterChange()" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1" data-i18n="wbMeterInacc">Metering Inaccuracies</label>
+              <input id="inpMeterInacc" type="number" step="0.1" min="0" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-sm font-semibold" oninput="onWaterChange()" />
+            </div>
+            <div class="sm:col-span-2 p-3 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/60 flex items-center justify-between">
+              <span class="text-xs font-semibold text-amber-800 dark:text-amber-300" data-i18n="wbAutoReal">Real Losses (Auto-calculated: SIV − Authorised − Apparent)</span>
+              <span id="calcRealDisplay" class="text-sm font-extrabold text-amber-700 dark:text-amber-400">0.0 MLD</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between print-card">
+          <div>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1" data-i18n="wbChartTitle">System Input Volume (SIV) Breakdown</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mb-4" data-i18n="wbChartSub">Proportional split of Revenue Water, Unbilled Authorised, Apparent Losses, and Real Losses.</p>
+          </div>
+          <div class="relative w-full h-64 sm:h-72 flex items-center justify-center">
+            <canvas id="waterChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden print-card">
+        <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="iwaMatrixTitle">Official IWA Standard Water Balance Matrix</h3>
+        </div>
+        <div class="overflow-x-auto p-4">
+          <table class="w-full iwa-table text-xs sm:text-sm border-collapse text-center">
+            <tbody>
+              <tr>
+                <td rowspan="6" class="w-1/6 bg-pbapp-100 dark:bg-pbapp-900/40 font-bold text-pbapp-900 dark:text-pbapp-200 p-3">
+                  <div data-i18n="wbSiv">System Input Volume (SIV)</div>
+                  <div id="matSiv" class="text-base font-extrabold mt-1">0</div>
+                </td>
+                <td rowspan="4" class="w-1/6 bg-emerald-50 dark:bg-emerald-950/30 font-semibold text-emerald-900 dark:text-emerald-200 p-2">
+                  <div data-i18n="matAuth">Authorised Consumption</div>
+                  <div id="matAuth" class="font-bold mt-1">0</div>
+                </td>
+                <td rowspan="2" class="w-1/6 bg-emerald-100 dark:bg-emerald-900/40 font-semibold text-emerald-900 dark:text-emerald-200 p-2">
+                  <div data-i18n="matBilledAuth">Billed Authorised</div>
+                  <div id="matBilledAuth" class="font-bold mt-1">0</div>
+                </td>
+                <td class="w-1/4 bg-white dark:bg-slate-900 p-2 text-left">
+                  <span data-i18n="wbBilledMet">Billed Metered Consumption</span>: <strong id="matBilledMet" class="float-right">0</strong>
+                </td>
+                <td rowspan="2" class="w-1/6 bg-emerald-500 text-white font-bold p-2">
+                  <div data-i18n="matRevWater">Revenue Water</div>
+                  <div id="matRevWater" class="text-base font-extrabold mt-1">0</div>
+                  <div id="matRevPct" class="text-[11px] opacity-90">0%</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="bg-white dark:bg-slate-900 p-2 text-left">
+                  <span data-i18n="wbBilledUnmet">Billed Unmetered Consumption</span>: <strong id="matBilledUnmet" class="float-right">0</strong>
+                </td>
+              </tr>
+              <tr>
+                <td rowspan="2" class="bg-sky-50 dark:bg-sky-950/30 font-semibold text-sky-900 dark:text-sky-200 p-2">
+                  <div data-i18n="matUnbilledAuth">Unbilled Authorised</div>
+                  <div id="matUnbilledAuth" class="font-bold mt-1">0</div>
+                </td>
+                <td class="bg-white dark:bg-slate-900 p-2 text-left">
+                  <span data-i18n="wbUnbilledMet">Unbilled Metered Consumption</span>: <strong id="matUnbilledMet" class="float-right">0</strong>
+                </td>
+                <td rowspan="4" class="bg-rose-600 text-white font-bold p-2">
+                  <div data-i18n="matNrw">Non-Revenue Water (NRW)</div>
+                  <div id="matNrw" class="text-base font-extrabold mt-1">0</div>
+                  <div id="matNrwPct" class="text-[11px] opacity-90">0%</div>
+                </td>
+              </tr>
+              <tr>
+                <td class="bg-white dark:bg-slate-900 p-2 text-left">
+                  <span data-i18n="wbUnbilledUnmet">Unbilled Unmetered Consumption</span>: <strong id="matUnbilledUnmet" class="float-right">0</strong>
+                </td>
+              </tr>
+              <tr>
+                <td rowspan="2" class="bg-rose-50 dark:bg-rose-950/30 font-semibold text-rose-900 dark:text-rose-200 p-2">
+                  <div data-i18n="matWaterLosses">Water Losses</div>
+                  <div id="matLosses" class="font-bold mt-1">0</div>
+                </td>
+                <td class="bg-purple-50 dark:bg-purple-950/30 font-semibold text-purple-900 dark:text-purple-200 p-2">
+                  <div data-i18n="matApparent">Apparent Losses</div>
+                  <div id="matApparent" class="font-bold mt-1">0</div>
+                </td>
+                <td class="bg-white dark:bg-slate-900 p-2 text-left space-y-1">
+                  <div><span data-i18n="wbUnauth">Unauthorised Consumption</span>: <strong id="matUnauth" class="float-right">0</strong></div>
+                  <div><span data-i18n="wbMeterInacc">Metering Inaccuracies</span>: <strong id="matMeterInacc" class="float-right">0</strong></div>
+                </td>
+              </tr>
+              <tr>
+                <td class="bg-amber-50 dark:bg-amber-950/30 font-semibold text-amber-900 dark:text-amber-200 p-2">
+                  <div data-i18n="matReal">Real Losses</div>
+                  <div id="matReal" class="font-bold mt-1">0</div>
+                </td>
+                <td class="bg-white dark:bg-slate-900 p-2 text-left text-slate-600 dark:text-slate-400 italic" data-i18n="matRealDesc">
+                  Leakage on mains, overflows at storage tanks & service connections up to meter.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: PRACTICAL TASK-SPLIT & WEEKLY SCHEDULE             -->
+    <!-- ========================================================= -->
+    <section id="panelSchedule" class="tab-panel hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm print-card">
+        <h2 class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="schHeader">Phase 1: Zero-Cost Functional Pairing & Task-Split Blueprint</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="schSub">
+          Restructure existing 8 DMA Techs + 2 Special Team Techs without new headcount on Day 1 by separating Telemetry, PRV/Modulation, Night ALC/VST, and Data/Reporting workflows.
+        </p>
+
+        <!-- 4 Pillar Pairing Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mt-5">
+          <div class="p-4 rounded-xl border border-pbapp-200 dark:border-pbapp-800 bg-pbapp-50/50 dark:bg-pbapp-900/20">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-pbapp-600 dark:text-pbapp-400">SPU District (91 DMAs)</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1">Aliff • Khairul • A'limi</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="pairSpu">
+              Keep zone ownership, but rotate <strong>1 pair</strong> per week onto PRV servicing & modulation tuning while the 3rd handles telemetry/flowmeter health.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-900/20">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">SPT District (88 DMAs)</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1">Amin • Rahimi • Atief</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="pairSpt">
+              Batch routine meter/logger battery checks into fixed days so technicians aren't constantly switching between office logs and field valve work.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/50 dark:bg-indigo-900/20">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">SPS District (59 DMAs)</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1">Amirul • Dinish</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="pairSps">
+              Pair up for confined-space PRV servicing and ZPT boundary valve tests—especially to relieve pressure on <strong>SPSB (33 DMAs)</strong>.
+            </p>
+          </div>
+          <div class="p-4 rounded-xl border border-amber-200 dark:border-amber-800 bg-amber-50/50 dark:bg-amber-900/20">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Ring-Fenced Special Team</span>
+            <h3 class="text-sm font-bold text-slate-900 dark:text-white mt-1">2 Techs + 1 Labourer</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-300 mt-2 leading-relaxed" data-i18n="pairSpec">
+              Protect from ad-hoc errands. Focus 80% of bandwidth on high-MNF <strong>Night VST, ZPT & ALC</strong> starting in SPUB (33), SPSB (33), SPUC (31) & SPTB (31).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weekly Operational Matrix -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden print-card">
+        <div class="px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white" data-i18n="weeklyMatrixTitle">Proposed Weekly Operational Rhythm (Zero Context-Switching)</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs sm:text-sm">
+            <thead class="bg-slate-50 dark:bg-slate-800/60 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              <tr>
+                <th class="px-5 py-3" data-i18n="thDay">Day / Window</th>
+                <th class="px-4 py-3" data-i18n="thDmaSquads">DMA Techs (SPU / SPT / SPS)</th>
+                <th class="px-4 py-3" data-i18n="thSpecSquad">Special Team (2 Techs + 1 Lab.)</th>
+                <th class="px-4 py-3" data-i18n="thDataDesk">Data / GIS Desk (Digital Tools)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">Mon (Morning / PM)</td>
+                <td class="px-4 py-3.5">Telemetry, flowmeter & logger signal/battery health checks</td>
+                <td class="px-4 py-3.5">Prep VST/ZPT valve plans & inspect high-MNF target zones</td>
+                <td class="px-4 py-3.5">Publish weekly MNF Priority List from <strong>Pressure Analyzer</strong></td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">Tue (Day)</td>
+                <td class="px-4 py-3.5">Paired PRV servicing, pilot strainers & <strong>Pegasus 2</strong> modulation tuning</td>
+                <td class="px-4 py-3.5">ZMA / internal-external dept requests (batched into 1 fixed slot)</td>
+                <td class="px-4 py-3.5">Update <strong>iRMS / WaterCore</strong> work orders & spare parts store</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">Wed (Day / Night)</td>
+                <td class="px-4 py-3.5">Day: Boundary valve checks • Night: Assist ZPT in own zone</td>
+                <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-semibold">Night Window:</span> VST / ZPT in SPUB (33) or SPSB (33)</td>
+                <td class="px-4 py-3.5">Log pre-VST baseline pressure & flow curves</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">Thu (Day / Night)</td>
+                <td class="px-4 py-3.5">Day: Acoustic leak follow-up & mark dig points for contractors</td>
+                <td class="px-4 py-3.5"><span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300 font-semibold">Night Window:</span> Targeted ALC / correlator pinpoint</td>
+                <td class="px-4 py-3.5">Update <strong>Leak Record Analyzer</strong> & track ALR cycle time</td>
+              </tr>
+              <tr>
+                <td class="px-5 py-3.5 font-bold text-slate-900 dark:text-white">Fri (Day)</td>
+                <td class="px-4 py-3.5">Verify post-repair MNF drop & close out weekly site photos</td>
+                <td class="px-4 py-3.5">Equipment calibration, vehicle/fleet check (<strong>fleet_nrw</strong>)</td>
+                <td class="px-4 py-3.5">Weekly NRW Manager snapshot & KPI summary</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // I18N DICTIONARY (English / Bahasa Melayu)
+    // =========================================================================
+    const I18N = {
+      en: {
+        appTitle: 'Executive NRW Command Center',
+        appSubtitle: 'PBAPP NRW Seberang Perai • 238 Actual DMAs Proposal Dashboard',
+        resetBtn: 'Reset to Actual 238',
+        printBtn: 'Print / Export PDF',
+        tabManpower: '1. Manpower & Zone Workload',
+        tabWater: '2. IWA Water Balance & KPI',
+        tabSchedule: '3. Practical Task-Split & Schedule',
+        kpiTotalDmas: 'Total Actual DMAs',
+        kpiAvgLoad: 'Avg DMAs / DMA Tech',
+        kpiAvgBench: 'IWA Target: 15–25 DMAs',
+        kpiCurTeam: 'Current Team Size',
+        kpiCurSub: '8 DMA + 2 Spec Techs • 9 Lab.',
+        kpiIdealDmaTechs: 'Ideal DMA Techs (20/tech)',
+        kpiSpecialTeam: 'Special Team Support',
+        kpiSpecSub: 'Shared across all 238 DMAs',
+        zoneChartTitle: 'Actual DMAs per Technician vs. IWA Threshold',
+        zoneChartSub: 'Red dashed line = 25 DMAs max benchmark; Green dashed line = 20 DMAs optimal target.',
+        distSumTitle: 'District Breakdown Summary',
+        bottleneckTitle: 'Core Operational Bottleneck',
+        bottleneckDesc: 'All 8 DMA technicians currently cover every task inside their zone (telemetry, PRV, ALC, ZPT, VST & reporting) while averaging 29.8 DMAs each. Every single zone exceeds the 25-DMA ceiling.',
+        zoneTableTitle: 'All 8 Seberang Perai Sub-Zones (Editable DMA Counts)',
+        zoneTableSub: 'Click any DMA count to simulate rebalancing or future zone splits.',
+        thZone: 'Sub-Zone', thDistrict: 'District', thTech: 'Assigned DMA Tech', thLab: 'Labourer', thActualDma: 'Actual DMAs', thExcess: 'vs. 25 Max', thStatus: 'Status',
+        statusOver: 'Overloaded', statusOpt: 'Optimal',
+        wbHeader: 'IWA Standard Water Balance & Financial Impact',
+        wbSub: 'Enter system volumes to automatically compute Real Losses, NRW %, and estimated RM revenue impact.',
+        lblTariff: 'Tariff (RM/m³)',
+        wbNegWarning: 'Warning: Real Losses are negative! Please verify that Authorised Consumption + Apparent Losses do not exceed System Input Volume (SIV).',
+        kpiNrw: 'Total NRW', kpiRevWater: 'Revenue Water', kpiRealLoss: 'Real Losses', kpiAppLoss: 'Apparent Losses', kpiRmLoss: 'Est. Annual NRW Loss',
+        wbInputsTitle: 'Editable Water Balance Inputs', wbSiv: 'System Input Volume (SIV)',
+        wbBilledMet: 'Billed Metered Consumption', wbBilledUnmet: 'Billed Unmetered Consumption',
+        wbUnbilledMet: 'Unbilled Metered Consumption', wbUnbilledUnmet: 'Unbilled Unmetered Consumption',
+        wbUnauth: 'Unauthorised Consumption', wbMeterInacc: 'Metering Inaccuracies',
+        wbAutoReal: 'Real Losses (Auto-calculated: SIV − Authorised − Apparent)',
+        wbChartTitle: 'System Input Volume (SIV) Breakdown',
+        wbChartSub: 'Proportional split of Revenue Water, Unbilled Authorised, Apparent Losses, and Real Losses.',
+        iwaMatrixTitle: 'Official IWA Standard Water Balance Matrix',
+        matAuth: 'Authorised Consumption', matBilledAuth: 'Billed Authorised', matUnbilledAuth: 'Unbilled Authorised',
+        matRevWater: 'Revenue Water', matNrw: 'Non-Revenue Water (NRW)', matWaterLosses: 'Water Losses',
+        matApparent: 'Apparent Losses', matReal: 'Real Losses',
+        matRealDesc: 'Leakage on mains, overflows at storage tanks & service connections up to meter.',
+        schHeader: 'Phase 1: Zero-Cost Functional Pairing & Task-Split Blueprint',
+        schSub: 'Restructure existing 8 DMA Techs + 2 Special Team Techs without new headcount on Day 1 by separating Telemetry, PRV/Modulation, Night ALC/VST, and Data/Reporting workflows.',
+        weeklyMatrixTitle: 'Proposed Weekly Operational Rhythm (Zero Context-Switching)',
+        thDay: 'Day / Window', thDmaSquads: 'DMA Techs (SPU / SPT / SPS)', thSpecSquad: 'Special Team (2 Techs + 1 Lab.)', thDataDesk: 'Data / GIS Desk (Digital Tools)'
+      },
+      bm: {
+        appTitle: 'Pusat Arahan Eksekutif NRW',
+        appSubtitle: 'PBAPP NRW Seberang Perai • Papan Pemuka Cadangan 238 DMA Sebenar',
+        resetBtn: 'Set Semula 238 Sebenar',
+        printBtn: 'Cetak / Eksport PDF',
+        tabManpower: '1. Tenaga Kerja & Beban Zon',
+        tabWater: '2. Imbangan Air IWA & KPI',
+        tabSchedule: '3. Agihan Tugas & Jadual Mingguan',
+        kpiTotalDmas: 'Jumlah DMA Sebenar',
+        kpiAvgLoad: 'Purata DMA / Juruteknik',
+        kpiAvgBench: 'Sasaran IWA: 15–25 DMA',
+        kpiCurTeam: 'Saiz Pasukan Semasa',
+        kpiCurSub: '8 DMA + 2 Juruteknik Khas • 9 Buruh',
+        kpiIdealDmaTechs: 'Juruteknik DMA Ideal (20/org)',
+        kpiSpecialTeam: 'Sokongan Pasukan Khas',
+        kpiSpecSub: 'Dikongsi untuk semua 238 DMA',
+        zoneChartTitle: 'DMA Sebenar Mengikut Juruteknik vs. Ambang IWA',
+        zoneChartSub: 'Garis putus merah = had maksimum 25 DMA; Garis putus hijau = sasaran optimum 20 DMA.',
+        distSumTitle: 'Ringkasan Pecahan Daerah',
+        bottleneckTitle: 'Kekangan Operasi Utama',
+        bottleneckDesc: 'Kesemua 8 juruteknik DMA kini mengendalikan semua tugas dalam zon masing-masing (telemetri, PRV, ALC, ZPT, VST & laporan) dengan purata 29.8 DMA setiap seorang.',
+        zoneTableTitle: 'Semua 8 Sub-Zon Seberang Perai (Bilangan DMA Boleh Diedit)',
+        zoneTableSub: 'Klik mana-mana angka DMA untuk simulasi pengimbangan semula beban kerja.',
+        thZone: 'Sub-Zon', thDistrict: 'Daerah', thTech: 'Juruteknik DMA', thLab: 'Pekerja Am', thActualDma: 'DMA Sebenar', thExcess: 'vs. Had 25', thStatus: 'Status',
+        statusOver: 'Beban Berlebihan', statusOpt: 'Optimum',
+        wbHeader: 'Imbangan Air Piawaian IWA & Impak Kewangan',
+        wbSub: 'Masukkan isipadu sistem untuk mengira Kehilangan Sebenar, % NRW, dan anggaran impak hasil RM secara automatik.',
+        lblTariff: 'Tarif (RM/m³)',
+        wbNegWarning: 'Amaran: Kehilangan Sebenar adalah negatif! Sila pastikan Penggunaan Dibenarkan + Kehilangan Ketara tidak melebihi SIV.',
+        kpiNrw: 'Jumlah NRW', kpiRevWater: 'Air Terhasil', kpiRealLoss: 'Kehilangan Sebenar', kpiAppLoss: 'Kehilangan Ketara', kpiRmLoss: 'Angg. Kerugian NRW Tahunan',
+        wbInputsTitle: 'Input Imbangan Air (Boleh Diedit)', wbSiv: 'Isipadu Input Sistem (SIV)',
+        wbBilledMet: 'Penggunaan Dibil Bermeter', wbBilledUnmet: 'Penggunaan Dibil Tanpa Meter',
+        wbUnbilledMet: 'Penggunaan Tidak Dibil Bermeter', wbUnbilledUnmet: 'Penggunaan Tidak Dibil Tanpa Meter',
+        wbUnauth: 'Penggunaan Tanpa Kebenaran', wbMeterInacc: 'Ketidaktepatan Meter',
+        wbAutoReal: 'Kehilangan Sebenar (Kira automatik: SIV − Dibenarkan − Ketara)',
+        wbChartTitle: 'Pecahan Isipadu Input Sistem (SIV)',
+        wbChartSub: 'Pecahan berkadaran Air Terhasil, Tidak Dibil Dibenarkan, Kehilangan Ketara dan Sebenar.',
+        iwaMatrixTitle: 'Matriks Rasmi Imbangan Air Piawaian IWA',
+        matAuth: 'Penggunaan Dibenarkan', matBilledAuth: 'Dibil Dibenarkan', matUnbilledAuth: 'Tidak Dibil Dibenarkan',
+        matRevWater: 'Air Terhasil (Revenue)', matNrw: 'Air Tidak Terhasil (NRW)', matWaterLosses: 'Kehilangan Air',
+        matApparent: 'Kehilangan Ketara', matReal: 'Kehilangan Sebenar',
+        matRealDesc: 'Kebocoran pada paip utama, limpahan tangki simpanan & paip servis hingga ke meter.',
+        schHeader: 'Fasa 1: Pelan Gandingan Fungsi & Agihan Tugas (Kos Sifar)',
+        schSub: 'Susun semula 8 Juruteknik DMA + 2 Juruteknik Pasukan Khas tanpa penambahan kakitangan baharu dengan memisahkan aliran kerja Telemetri, PRV, ALC/VST Malam & Data.',
+        weeklyMatrixTitle: 'Ritma Operasi Mingguan Yang Dicadangkan',
+        thDay: 'Hari / Waktu', thDmaSquads: 'Juruteknik DMA (SPU / SPT / SPS)', thSpecSquad: 'Pasukan Khas (2 Tech + 1 Buruh)', thDataDesk: 'Meja Data / GIS (Alat Digital)'
+      }
+    };
+
+    // =========================================================================
+    // EXACT ACTUAL DATA (238 TOTAL DMAs)
+    // =========================================================================
+    const STORAGE_KEY = 'pbapp_nrw_command_238_v1';
+    const DEFAULT_STATE = {
+      lang: 'en',
+      theme: 'light',
+      activeTab: 'manpower',
+      zones: [
+        { code: 'SPUA', district: 'SPU', tech: 'Aliff',   labourers: 1, dmas: 27 },
+        { code: 'SPUB', district: 'SPU', tech: 'Khairul', labourers: 1, dmas: 33 },
+        { code: 'SPUC', district: 'SPU', tech: "A'limi",  labourers: 1, dmas: 31 },
+        { code: 'SPTA', district: 'SPT', tech: 'Amin',    labourers: 1, dmas: 28 },
+        { code: 'SPTB', district: 'SPT', tech: 'Rahimi',  labourers: 1, dmas: 31 },
+        { code: 'SPTC', district: 'SPT', tech: 'Atief',   labourers: 1, dmas: 29 },
+        { code: 'SPSA', district: 'SPS', tech: 'Amirul',  labourers: 1, dmas: 26 },
+        { code: 'SPSB', district: 'SPS', tech: 'Dinish',  labourers: 1, dmas: 33 }
+      ],
+      water: {
+        unit: 'MLD', tariff: 1.05, siv: 450.0,
+        billedMet: 342.0, billedUnmet: 1.5,
+        unbilledMet: 2.0, unbilledUnmet: 4.5,
+        unauth: 8.0, meterInacc: 17.0
+      }
+    };
+
+    let state = loadState();
+    let zoneChart = null;
+    let waterChart = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) { console.warn(e); }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+    function resetDefaults() {
+      const { theme, lang, activeTab } = state;
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      state.theme = theme; state.lang = lang; state.activeTab = activeTab;
+      saveState();
+      populateWaterInputs();
+      renderAll();
+    }
+
+    // Theme / Language / Tabs
+    function applyTheme() { document.documentElement.classList.toggle('dark', state.theme === 'dark'); }
+    function toggleTheme() { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); saveState(); renderAll(); }
+    function toggleLanguage() { state.lang = state.lang === 'en' ? 'bm' : 'en'; saveState(); applyTranslations(); renderAll(); }
+    function applyTranslations() {
+      const t = I18N[state.lang];
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const k = el.getAttribute('data-i18n');
+        if (t[k]) el.textContent = t[k];
+      });
+      document.getElementById('langLabel').textContent = state.lang === 'en' ? 'EN → BM' : 'BM → EN';
+    }
+    function switchTab(tab) {
+      state.activeTab = tab; saveState();
+      const map = { manpower: ['panelManpower', 'tabBtnManpower'], water: ['panelWater', 'tabBtnWater'], schedule: ['panelSchedule', 'tabBtnSchedule'] };
+      const act = ['border-pbapp-600', 'text-pbapp-700', 'dark:text-pbapp-400', 'bg-pbapp-50/60', 'dark:bg-pbapp-900/20'];
+      const inact = ['border-transparent', 'text-slate-500', 'dark:text-slate-400'];
+      Object.entries(map).forEach(([k, [pId, bId]]) => {
+        document.getElementById(pId).classList.toggle('hidden', k !== tab);
+        const btn = document.getElementById(bId);
+        if (k === tab) { btn.classList.add(...act); btn.classList.remove(...inact); }
+        else { btn.classList.remove(...act); btn.classList.add(...inact); }
+      });
+      renderAll();
+    }
+
+    // Render Tab 1: Zones & Manpower
+    function updateZoneDma(idx, val) {
+      state.zones[idx].dmas = Math.max(0, Number(val) || 0);
+      saveState();
+      renderZones();
+    }
+
+    function renderZones() {
+      const t = I18N[state.lang];
+      const totalDmas = state.zones.reduce((s, z) => s + z.dmas, 0);
+      const avgLoad = totalDmas / state.zones.length;
+      const idealTechs = Math.ceil(totalDmas / 20);
+      const gap = state.zones.length - idealTechs;
+
+      document.getElementById('kpiTotalDmas').textContent = totalDmas;
+      document.getElementById('kpiAvgLoad').textContent = avgLoad.toFixed(1);
+      document.getElementById('kpiIdealDmaTechs').textContent = idealTechs;
+      document.getElementById('kpiDmaGapText').textContent = `${gap >= 0 ? '+' : ''}${gap} techs vs IWA midpoint`;
+
+      // District Summary
+      const dists = ['SPU', 'SPT', 'SPS'];
+      const dsEl = document.getElementById('districtSummaryList');
+      dsEl.innerHTML = dists.map(d => {
+        const dz = state.zones.filter(z => z.district === d);
+        const dSum = dz.reduce((s, z) => s + z.dmas, 0);
+        const dAvg = (dSum / dz.length).toFixed(1);
+        return `
+          <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
+            <div>
+              <p class="text-sm font-bold text-slate-900 dark:text-white">${d} District</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">${dz.length} DMA Techs • ${dz.length} Labourers</p>
+            </div>
+            <div class="text-right">
+              <p class="text-sm font-extrabold text-pbapp-600 dark:text-pbapp-400">${dSum} DMAs</p>
+              <p class="text-[11px] font-semibold text-rose-500">${dAvg} / tech</p>
+            </div>
+          </div>`;
+      }).join('');
+
+      // Table
+      const tbody = document.getElementById('zoneTableBody');
+      tbody.innerHTML = state.zones.map((z, i) => {
+        const excess = z.dmas - 25;
+        const isOver = z.dmas > 25;
+        const badge = isOver
+          ? `<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-rose-100 text-rose-700 dark:bg-rose-900/40 dark:text-rose-300">${t.statusOver}</span>`
+          : `<span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-700 dark:bg-emerald-900/40 dark:text-emerald-300">${t.statusOpt}</span>`;
+        return `
+          <tr class="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
+            <td class="px-5 py-3 font-bold text-slate-900 dark:text-white">${z.code}</td>
+            <td class="px-4 py-3 text-slate-500 dark:text-slate-400 font-medium">${z.district}</td>
+            <td class="px-4 py-3 font-semibold text-slate-800 dark:text-slate-200">${z.tech}</td>
+            <td class="px-4 py-3 text-center text-slate-500">${z.labourers}</td>
+            <td class="px-4 py-3 text-center">
+              <input type="number" min="0" value="${z.dmas}" onchange="updateZoneDma(${i}, this.value)"
+                class="w-16 px-2 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-center font-bold focus:outline-none focus:ring-2 focus:ring-pbapp-500" />
+            </td>
+            <td class="px-4 py-3 text-center font-bold ${excess > 0 ? 'text-rose-600 dark:text-rose-400' : 'text-emerald-600'}">
+              ${excess > 0 ? '+' + excess : excess}
+            </td>
+            <td class="px-5 py-3 text-right">${badge}</td>
+          </tr>`;
+      }).join('');
+
+      // Bar Chart with 20 & 25 Reference Lines
+      const isDark = state.theme === 'dark';
+      const textColor = isDark ? '#cbd5e1' : '#334155';
+      const gridColor = isDark ? 'rgba(148,163,184,0.15)' : 'rgba(148,163,184,0.25)';
+      const ctx = document.getElementById('zoneChart').getContext('2d');
+      if (zoneChart) zoneChart.destroy();
+      zoneChart = new Chart(ctx, {
+        data: {
+          labels: state.zones.map(z => `${z.code} (${z.tech})`),
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Actual DMAs',
+              data: state.zones.map(z => z.dmas),
+              backgroundColor: state.zones.map(z => z.dmas >= 31 ? '#ef4444' : (z.dmas > 25 ? '#f59e0b' : '#10b981')),
+              borderRadius: 6
+            },
+            {
+              type: 'line',
+              label: 'Max Ceiling (25)',
+              data: state.zones.map(() => 25),
+              borderColor: '#ef4444',
+              borderDash: [6, 4],
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false
+            },
+            {
+              type: 'line',
+              label: 'Optimal Target (20)',
+              data: state.zones.map(() => 20),
+              borderColor: '#10b981',
+              borderDash: [4, 4],
+              borderWidth: 2,
+              pointRadius: 0,
+              fill: false
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { labels: { color: textColor, font: { family: 'Inter', size: 11, weight: '600' } } } },
+          scales: {
+            x: { ticks: { color: textColor, font: { size: 10 } }, grid: { display: false } },
+            y: { beginAtZero: true, max: 40, ticks: { color: textColor }, grid: { color: gridColor } }
+          }
+        }
+      });
+    }
+
+    // Water Balance Functions
+    function populateWaterInputs() {
+      ['Tariff', 'Siv', 'BilledMet', 'BilledUnmet', 'UnbilledMet', 'UnbilledUnmet', 'Unauth', 'MeterInacc'].forEach(k => {
+        const key = k.charAt(0).toLowerCase() + k.slice(1);
+        document.getElementById('inp' + k).value = state.water[key];
+      });
+      updateUnitButtons();
+    }
+    function setWaterUnit(newUnit) {
+      if (state.water.unit === newUnit) return;
+      const factor = newUnit === 'M3Y' ? 365000 : (1 / 365000);
+      ['siv', 'billedMet', 'billedUnmet', 'unbilledMet', 'unbilledUnmet', 'unauth', 'meterInacc'].forEach(k => {
+        const v = state.water[k] * factor;
+        state.water[k] = newUnit === 'M3Y' ? Math.round(v) : Number(v.toFixed(2));
+      });
+      state.water.unit = newUnit; saveState(); populateWaterInputs(); renderWater();
+    }
+    function updateUnitButtons() {
+      const mld = document.getElementById('unitMldBtn'), m3 = document.getElementById('unitM3Btn');
+      document.getElementById('wbUnitBadge').textContent = state.water.unit === 'MLD' ? 'MLD' : 'm³/year';
+      const on = ['bg-white', 'dark:bg-slate-700', 'text-pbapp-600', 'dark:text-pbapp-300', 'shadow-sm'];
+      const off = ['text-slate-500', 'dark:text-slate-400'];
+      if (state.water.unit === 'MLD') { mld.classList.add(...on); mld.classList.remove(...off); m3.classList.remove(...on); m3.classList.add(...off); }
+      else { m3.classList.add(...on); m3.classList.remove(...off); mld.classList.remove(...on); mld.classList.add(...off); }
+    }
+    function onWaterChange() {
+      ['Tariff', 'Siv', 'BilledMet', 'BilledUnmet', 'UnbilledMet', 'UnbilledUnmet', 'Unauth', 'MeterInacc'].forEach(k => {
+        const key = k.charAt(0).toLowerCase() + k.slice(1);
+        state.water[key] = Math.max(0, Number(document.getElementById('inp' + k).value) || 0);
+      });
+      saveState(); renderWater();
+    }
+    function fmtVol(v) { return state.water.unit === 'MLD' ? `${v.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1})} MLD` : `${Math.round(v).toLocaleString()} m³/yr`; }
+    function fmtNum(v) { return state.water.unit === 'MLD' ? v.toLocaleString(undefined,{minimumFractionDigits:1,maximumFractionDigits:1}) : Math.round(v).toLocaleString(); }
+
+    function renderWater() {
+      const w = state.water, t = I18N[state.lang];
+      const billedAuth = w.billedMet + w.billedUnmet;
+      const unbilledAuth = w.unbilledMet + w.unbilledUnmet;
+      const auth = billedAuth + unbilledAuth;
+      const apparent = w.unauth + w.meterInacc;
+      const real = w.siv - auth - apparent;
+      const nrw = w.siv - billedAuth;
+      const pct = v => w.siv > 0 ? (v / w.siv) * 100 : 0;
+
+      document.getElementById('wbWarning').classList.toggle('hidden', real >= 0);
+      document.getElementById('calcRealDisplay').textContent = fmtVol(real);
+      const nrwM3Day = w.unit === 'MLD' ? nrw * 1000 : nrw / 365;
+      const rmDay = Math.max(0, nrwM3Day * w.tariff), rmYear = rmDay * 365;
+
+      document.getElementById('kpiNrwPct').textContent = `${pct(nrw).toFixed(1)}%`;
+      document.getElementById('kpiNrwVol').textContent = fmtVol(nrw);
+      document.getElementById('kpiRevPct').textContent = `${pct(billedAuth).toFixed(1)}%`;
+      document.getElementById('kpiRevVol').textContent = fmtVol(billedAuth);
+      document.getElementById('kpiRealPct').textContent = `${pct(real).toFixed(1)}%`;
+      document.getElementById('kpiRealVol').textContent = fmtVol(real);
+      document.getElementById('kpiAppPct').textContent = `${pct(apparent).toFixed(1)}%`;
+      document.getElementById('kpiAppVol').textContent = fmtVol(apparent);
+      document.getElementById('kpiRmYear').textContent = rmYear >= 1e6 ? `RM ${(rmYear/1e6).toFixed(2)}M` : `RM ${Math.round(rmYear).toLocaleString()}`;
+      document.getElementById('kpiRmDay').textContent = `RM ${Math.round(rmDay).toLocaleString()} / day`;
+
+      document.getElementById('matSiv').textContent = fmtNum(w.siv);
+      document.getElementById('matAuth').textContent = fmtNum(auth);
+      document.getElementById('matBilledAuth').textContent = fmtNum(billedAuth);
+      document.getElementById('matBilledMet').textContent = fmtNum(w.billedMet);
+      document.getElementById('matBilledUnmet').textContent = fmtNum(w.billedUnmet);
+      document.getElementById('matUnbilledAuth').textContent = fmtNum(unbilledAuth);
+      document.getElementById('matUnbilledMet').textContent = fmtNum(w.unbilledMet);
+      document.getElementById('matUnbilledUnmet').textContent = fmtNum(w.unbilledUnmet);
+      document.getElementById('matRevWater').textContent = fmtNum(billedAuth);
+      document.getElementById('matRevPct').textContent = `${pct(billedAuth).toFixed(1)}%`;
+      document.getElementById('matNrw').textContent = fmtNum(nrw);
+      document.getElementById('matNrwPct').textContent = `${pct(nrw).toFixed(1)}%`;
+      document.getElementById('matLosses').textContent = fmtNum(apparent + real);
+      document.getElementById('matApparent').textContent = fmtNum(apparent);
+      document.getElementById('matUnauth').textContent = fmtNum(w.unauth);
+      document.getElementById('matMeterInacc').textContent = fmtNum(w.meterInacc);
+      document.getElementById('matReal').textContent = fmtNum(real);
+
+      const isDark = state.theme === 'dark';
+      const ctx = document.getElementById('waterChart').getContext('2d');
+      if (waterChart) waterChart.destroy();
+      waterChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: [t.matRevWater, t.matUnbilledAuth, t.matApparent, t.matReal],
+          datasets: [{
+            data: [Math.max(0, billedAuth), Math.max(0, unbilledAuth), Math.max(0, apparent), Math.max(0, real)],
+            backgroundColor: ['#10b981', '#0ea5e9', '#a855f7', '#f59e0b'],
+            borderWidth: 2, borderColor: isDark ? '#0f172a' : '#ffffff'
+          }]
+        },
+        options: {
+          responsive: true, maintainAspectRatio: false, cutout: '58%',
+          plugins: {
+            legend: { position: 'bottom', labels: { color: isDark ? '#cbd5e1' : '#334155', padding: 12, font: { family: 'Inter', size: 11, weight: '600' } } }
+          }
+        }
+      });
+    }
+
+    function renderAll() {
+      renderZones();
+      renderWater();
+      document.getElementById('printTimestamp').textContent = `Generated on: ${new Date().toLocaleString()}`;
+    }
+
+    window.onload = () => {
+      applyTheme();
+      applyTranslations();
+      populateWaterInputs();
+      switchTab(state.activeTab || 'manpower');
+    };
+  </script>
+</body>
+</html>
